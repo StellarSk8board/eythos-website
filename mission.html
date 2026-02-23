@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Our mission: Develop and deploy innovative adaptive technologies to empower individuals with disabilities and neurodiversity.">
+    <title>Mission & Vision | Eythos Foundation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --flame-dark: #8B1D1D;
+            --flame-mid: #C84B31;
+            --flame-light: #E85D04;
+            --flame-glow: #F48C06;
+            --bg-light: #FAFAFA;
+            --bg-white: #FFFFFF;
+            --text-primary: #1A1A1A;
+            --text-secondary: #4A4A4A;
+            --text-muted: #717171;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background: var(--bg-white);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 1rem 2rem;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+
+        .nav-logo img {
+            height: 40px;
+            width: auto;
+        }
+
+        .nav-logo span {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--flame-mid);
+        }
+
+        /* Page Header */
+        .page-header {
+            padding: 8rem 2rem 4rem;
+            text-align: center;
+            background: linear-gradient(135deg, var(--flame-dark) 0%, var(--flame-mid) 100%);
+            color: white;
+        }
+
+        .page-header h1 {
+            font-size: clamp(2.5rem, 6vw, 3.5rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .page-header p {
+            font-size: 1.25rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.95;
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .content-section {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .content-section h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .content-section h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin: 2.5rem 0 1rem;
+            color: var(--text-primary);
+        }
+
+        .content-section p {
+            font-size: 1.125rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .content-section ul {
+            margin: 1.5rem 0;
+            padding-left: 1.5rem;
+        }
+
+        .content-section li {
+            font-size: 1.125rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            margin-bottom: 0.75rem;
+        }
+
+        .content-section li strong {
+            color: var(--text-primary);
+        }
+
+        /* Mission Statement */
+        .mission-statement {
+            background: var(--bg-light);
+            padding: 3rem;
+            border-radius: 16px;
+            border-left: 5px solid var(--flame-mid);
+            margin: 3rem 0;
+        }
+
+        .mission-statement p {
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin: 0;
+        }
+
+        /* Values Grid */
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .value-card {
+            background: var(--bg-white);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 2px solid var(--bg-light);
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .value-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--flame-light);
+        }
+
+        .value-card h4 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--flame-dark);
+        }
+
+        .value-card p {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        /* Programs */
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .program-card {
+            background: var(--bg-white);
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .program-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .program-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--flame-dark) 0%, var(--flame-light) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .program-card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+
+        .program-card p {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--flame-dark) 0%, var(--flame-mid) 100%);
+            color: white;
+            text-align: center;
+            padding: 5rem 2rem;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .cta-section p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: white;
+            color: var(--flame-dark);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-button.secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .cta-button.secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Footer */
+        footer {
+            background: #1A1A1A;
+            color: rgba(255, 255, 255, 0.6);
+            padding: 2rem;
+            text-align: center;
+        }
+
+        footer p {
+            font-size: 0.875rem;
+        }
+
+        .footer-legal {
+            margin-top: 0.5rem;
+            font-size: 0.75rem;
+            opacity: 0.6;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            section {
+                padding: 3rem 1.5rem;
+            }
+
+            .page-header {
+                padding: 6rem 1.5rem 3rem;
+            }
+
+            .mission-statement {
+                padding: 2rem;
+            }
+
+            .mission-statement p {
+                font-size: 1.25rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="nav-logo">
+            <img src="branding/logos/eythoslogo.jpg" alt="Eythos Foundation">
+            <span>Eythos</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="about.html">About</a></li>
+            <li><a href="mission.html" class="active">Mission</a></li>
+            <li><a href="get-involved.html">Get Involved</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <header class="page-header">
+        <h1>Mission & Vision</h1>
+        <p>Building the future of adaptive technology, one real solution at a time</p>
+    </header>
+
+    <section>
+        <div class="content-section">
+            <div class="mission-statement">
+                <p>Develop and deploy innovative adaptive technologies to empower individuals with disabilities and neurodiversity.</p>
+            </div>
+            <p>We build tools. We teach skills. We remove barriers. Not through policy alone, but through actual working solutions in people's hands.</p>
+        </div>
+    </section>
+
+    <section style="background: var(--bg-light);">
+        <div class="container">
+            <div class="content-section">
+                <h2>Vision</h2>
+                <p>A world where adaptive technology is:</p>
+                <ul>
+                    <li><strong>Accessible:</strong> Cost and bureaucracy don't block people from tools they need</li>
+                    <li><strong>Empowering:</strong> Designed to expand independence, not create dependence</li>
+                    <li><strong>Open:</strong> Shared freely so everyone can build, improve, and benefit</li>
+                    <li><strong>Human-centered:</strong> Created with input from the people who will actually use it</li>
+                </ul>
+                <p>We're not waiting for the system to change. We're building alternatives that work now.</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="content-section">
+                <h2>Our Values</h2>
+                <div class="values-grid">
+                    <div class="value-card">
+                        <h4>Integrity Over Compliance</h4>
+                        <p>Rules exist for good reasons, but sometimes the right thing to do isn't the same as the compliant thing to do. We choose integrity.</p>
+                    </div>
+                    <div class="value-card">
+                        <h4>Competence Over Credentials</h4>
+                        <p>We care about what you can do, not what letters follow your name. Skills matter more than degrees.</p>
+                    </div>
+                    <div class="value-card">
+                        <h4>Outcomes Over Intentions</h4>
+                        <p>Good intentions mean nothing if the result doesn't help. We measure success by impact, not effort.</p>
+                    </div>
+                    <div class="value-card">
+                        <h4>Autonomy Through Technology</h4>
+                        <p>Technology should give people more control over their lives, not less. We build tools that expand autonomy, not create new dependencies.</p>
+                    </div>
+                    <div class="value-card">
+                        <h4>Truth Over Comfort</h4>
+                        <p>We tell hard truths when they need to be told. Sugar-coating helps no one. Brutal honesty with solutions is respect.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="background: var(--bg-light);">
+        <div class="content-section">
+            <h2>What We're Fighting Against</h2>
+            
+            <h3>The Cost Barrier</h3>
+            <p>Assistive devices that cost $5,000 when a $200 DIY solution would work just as well (or better).</p>
+
+            <h3>The Time Barrier</h3>
+            <p>Insurance approval processes that take months while people wait for basic tools they need now.</p>
+
+            <h3>The Design Barrier</h3>
+            <p>Products built by people who've never talked to the users, resulting in solutions that don't solve the actual problem.</p>
+
+            <h3>The Knowledge Barrier</h3>
+            <p>Proprietary designs that lock out tinkerers, modders, and people who want to fix or improve their own tools.</p>
+
+            <h3>The Dignity Barrier</h3>
+            <p>Infantilizing designs and patronizing language that treat adults like children.</p>
+        </div>
+    </section>
+
+    <section>
+        <div class="content-section">
+            <h2>How We'll Win</h2>
+            
+            <h3>Build Real Tools</h3>
+            <p>Prototypes in hands beat PowerPoints in boardrooms. We ship working solutions.</p>
+
+            <h3>Share Openly</h3>
+            <p>Open-source designs mean anyone can build, modify, and improve. Knowledge compounds when it's free.</p>
+
+            <h3>Teach Skills</h3>
+            <p>Maker education programs turn consumers into creators. People who can build their own solutions don't need to wait for permission.</p>
+
+            <h3>Partner Strategically</h3>
+            <p>We work with schools, rehab centers, maker spaces, and advocacy groups. Collaboration beats isolation.</p>
+
+            <h3>Measure Impact</h3>
+            <p>Track outcomes. Learn from failures. Iterate fast. No vanity metrics, just real results.</p>
+        </div>
+    </section>
+
+    <section style="background: var(--bg-light);">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 3rem;">Programs</h2>
+            <div class="programs-grid">
+                <div class="program-card">
+                    <div class="program-icon">🔧</div>
+                    <h3>Adaptive Technology Development</h3>
+                    <p>Design and build assistive devices using 3D printing, microcontrollers, and accessible software. Open-source everything we can.</p>
+                </div>
+                <div class="program-card">
+                    <div class="program-icon">📚</div>
+                    <h3>Maker Education</h3>
+                    <p>Teach students, families, therapists, and educators to design and build adaptive tech solutions.</p>
+                </div>
+                <div class="program-card">
+                    <div class="program-icon">🤝</div>
+                    <h3>Community Partnerships</h3>
+                    <p>Work with disability advocacy organizations, schools, and community groups to identify needs and deliver tools.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Help Build the Future?</h2>
+            <p>Every contribution makes a difference. Fund programs, volunteer your skills, or partner with us.</p>
+            <div class="cta-buttons">
+                <a href="get-involved.html" class="cta-button">Get Involved</a>
+                <a href="contact.html" class="cta-button secondary">Contact Us</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Eythos Foundation. All rights reserved.</p>
+        <p class="footer-legal">EIN: 33-1423078 | 501(c)(3) Public Benefit Nonprofit</p>
+    </footer>
+</body>
+</html>

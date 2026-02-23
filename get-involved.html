@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Support Eythos Foundation: donate, volunteer, partner, or spread the word about adaptive technology.">
+    <title>Get Involved | Eythos Foundation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --flame-dark: #8B1D1D;
+            --flame-mid: #C84B31;
+            --flame-light: #E85D04;
+            --flame-glow: #F48C06;
+            --bg-light: #FAFAFA;
+            --bg-white: #FFFFFF;
+            --text-primary: #1A1A1A;
+            --text-secondary: #4A4A4A;
+            --text-muted: #717171;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background: var(--bg-white);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 1rem 2rem;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+
+        .nav-logo img {
+            height: 40px;
+            width: auto;
+        }
+
+        .nav-logo span {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--flame-mid);
+        }
+
+        /* Page Header */
+        .page-header {
+            padding: 8rem 2rem 4rem;
+            text-align: center;
+            background: linear-gradient(180deg, var(--bg-white) 0%, var(--bg-light) 100%);
+        }
+
+        .page-header h1 {
+            font-size: clamp(2.5rem, 6vw, 3.5rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--flame-dark) 0%, var(--flame-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-header p {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .content-section {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .content-section h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .content-section h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin: 2.5rem 0 1rem;
+            color: var(--text-primary);
+        }
+
+        .content-section p {
+            font-size: 1.125rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .content-section ul {
+            margin: 1.5rem 0;
+            padding-left: 1.5rem;
+        }
+
+        .content-section li {
+            font-size: 1.125rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            margin-bottom: 0.75rem;
+        }
+
+        /* Ways to Help Grid */
+        .ways-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 4rem 0;
+        }
+
+        .way-card {
+            background: var(--bg-white);
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .way-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .way-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--flame-dark) 0%, var(--flame-light) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+        }
+
+        .way-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .way-card p {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .way-card .cta-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--flame-mid);
+            text-decoration: none;
+            font-weight: 600;
+            transition: gap 0.2s;
+        }
+
+        .way-card .cta-link:hover {
+            gap: 0.75rem;
+        }
+
+        /* Donate Section */
+        #donate {
+            background: var(--bg-light);
+        }
+
+        .donate-box {
+            background: var(--bg-white);
+            padding: 3rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            max-width: 700px;
+            margin: 2rem auto;
+            text-align: center;
+        }
+
+        .donate-box h3 {
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .donate-box .tax-info {
+            background: var(--bg-light);
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        .donate-button {
+            display: inline-block;
+            padding: 1.25rem 3rem;
+            background: linear-gradient(135deg, var(--flame-dark) 0%, var(--flame-mid) 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 20px rgba(139, 29, 29, 0.3);
+        }
+
+        .donate-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 30px rgba(139, 29, 29, 0.4);
+        }
+
+        /* Volunteer Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .skill-category {
+            background: var(--bg-light);
+            padding: 1.5rem;
+            border-radius: 12px;
+        }
+
+        .skill-category h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--flame-dark);
+        }
+
+        .skill-category ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .skill-category li {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+            padding-left: 1.25rem;
+            position: relative;
+        }
+
+        .skill-category li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--flame-mid);
+            font-weight: bold;
+        }
+
+        /* Partnership Types */
+        .partner-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .partner-card {
+            background: var(--bg-light);
+            padding: 2rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--flame-mid);
+        }
+
+        .partner-card h4 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+
+        .partner-card p {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--flame-dark) 0%, var(--flame-mid) 100%);
+            color: white;
+            text-align: center;
+            padding: 5rem 2rem;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .cta-section p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .cta-button-white {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: white;
+            color: var(--flame-dark);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .cta-button-white:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Footer */
+        footer {
+            background: #1A1A1A;
+            color: rgba(255, 255, 255, 0.6);
+            padding: 2rem;
+            text-align: center;
+        }
+
+        footer p {
+            font-size: 0.875rem;
+        }
+
+        .footer-legal {
+            margin-top: 0.5rem;
+            font-size: 0.75rem;
+            opacity: 0.6;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            section {
+                padding: 3rem 1.5rem;
+            }
+
+            .page-header {
+                padding: 6rem 1.5rem 3rem;
+            }
+
+            .donate-box,
+            .way-card {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="nav-logo">
+            <img src="branding/logos/eythoslogo.jpg" alt="Eythos Foundation">
+            <span>Eythos</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="about.html">About</a></li>
+            <li><a href="mission.html">Mission</a></li>
+            <li><a href="get-involved.html" class="active">Get Involved</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <header class="page-header">
+        <h1>Get Involved</h1>
+        <p>Eythos works because people show up. Here's how you can help.</p>
+    </header>
+
+    <section>
+        <div class="container">
+            <div class="ways-grid">
+                <div class="way-card">
+                    <div class="way-icon">💰</div>
+                    <h3>Donate</h3>
+                    <p>Every dollar funds tools that expand independence. Support adaptive device development, maker education programs, and open-source designs.</p>
+                    <a href="#donate" class="cta-link">Donate Now →</a>
+                </div>
+                <div class="way-card">
+                    <div class="way-icon">🛠️</div>
+                    <h3>Volunteer</h3>
+                    <p>Bring your skills. Technical, operational, communication, or teaching - we need all of it. Whatever time you can give makes a difference.</p>
+                    <a href="#volunteer" class="cta-link">Learn More →</a>
+                </div>
+                <div class="way-card">
+                    <div class="way-icon">🤝</div>
+                    <h3>Partner</h3>
+                    <p>Schools, maker spaces, nonprofits, advocacy organizations - let's collaborate to design and deliver solutions that actually help.</p>
+                    <a href="#partner" class="cta-link">Partner With Us →</a>
+                </div>
+                <div class="way-card">
+                    <div class="way-icon">📢</div>
+                    <h3>Spread the Word</h3>
+                    <p>Share our mission, introduce us to potential partners or donors, or tell your story if adaptive tech has impacted your life.</p>
+                    <a href="contact.html" class="cta-link">Get In Touch →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="donate">
+        <div class="container">
+            <div class="content-section">
+                <h2 style="text-align: center;">Support Our Mission</h2>
+                <div class="donate-box">
+                    <h3>Every Dollar Delivers Impact</h3>
+                    <p>Your donation directly supports building adaptive devices, running maker education programs, and developing open-source designs others can use.</p>
+                    <div class="tax-info">
+                        <strong>Tax-Deductible:</strong> Eythos Foundation is a 501(c)(3) nonprofit (EIN: 33-1423078). All donations are tax-deductible to the extent allowed by law.
+                    </div>
+                    <a href="contact.html" class="donate-button">Make a Donation</a>
+                    <p style="font-size: 0.95rem; margin-top: 1.5rem; color: var(--text-muted);">Donation options: One-time contribution, monthly recurring support, or in-kind donations (materials, equipment, services).</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="volunteer">
+        <div class="content-section">
+            <h2>Volunteer Your Skills</h2>
+            <p>We need people who can build, organize, communicate, and teach. Whatever you're good at, there's a way to contribute.</p>
+            
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h4>Technical Skills</h4>
+                    <ul>
+                        <li>Engineers (mechanical, electrical, software)</li>
+                        <li>Makers and fabricators</li>
+                        <li>UX/accessibility designers</li>
+                        <li>Programmers</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h4>Operational Skills</h4>
+                    <ul>
+                        <li>Grant writers</li>
+                        <li>Bookkeepers/accountants</li>
+                        <li>Event coordinators</li>
+                        <li>Project managers</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h4>Communication Skills</h4>
+                    <ul>
+                        <li>Writers and bloggers</li>
+                        <li>Social media managers</li>
+                        <li>Photographers/videographers</li>
+                        <li>Advocates and speakers</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h4>Teaching Skills</h4>
+                    <ul>
+                        <li>Workshop facilitators</li>
+                        <li>STEM educators</li>
+                        <li>Therapists (OT, PT)</li>
+                        <li>Technical trainers</li>
+                    </ul>
+                </div>
+            </div>
+
+            <p><strong>Time commitment:</strong> Whatever you can give. One-time projects, ongoing roles, or just help when we ask.</p>
+            <p style="text-align: center; margin-top: 2rem;">
+                <a href="contact.html" style="color: var(--flame-mid); font-weight: 600; font-size: 1.1rem; text-decoration: none;">Contact us with your skills and availability →</a>
+            </p>
+        </div>
+    </section>
+
+    <section id="partner" style="background: var(--bg-light);">
+        <div class="container">
+            <div class="content-section">
+                <h2>Partner With Eythos</h2>
+                <p>We're looking for organizations that want to collaborate on programs, share resources, and amplify impact.</p>
+                
+                <div class="partner-types">
+                    <div class="partner-card">
+                        <h4>Schools & Universities</h4>
+                        <p>Run maker programs, deploy adaptive tech projects, train the next generation of accessible designers.</p>
+                    </div>
+                    <div class="partner-card">
+                        <h4>Maker Spaces & Fab Labs</h4>
+                        <p>Host workshops, provide fabrication resources, co-develop open-source designs.</p>
+                    </div>
+                    <div class="partner-card">
+                        <h4>Disability Advocacy Organizations</h4>
+                        <p>Co-design solutions, identify needs, ensure our work actually helps.</p>
+                    </div>
+                    <div class="partner-card">
+                        <h4>Rehab Centers & Therapy Practices</h4>
+                        <p>Test prototypes, provide clinical feedback, connect us with people who need tools.</p>
+                    </div>
+                    <div class="partner-card">
+                        <h4>Nonprofits & Foundations</h4>
+                        <p>Collaborate on programs, share resources, pursue joint grant opportunities.</p>
+                    </div>
+                </div>
+
+                <h3>Partnership Benefits</h3>
+                <ul>
+                    <li>Access to open-source designs and technical resources</li>
+                    <li>Co-branding opportunities on collaborative projects</li>
+                    <li>Training and technical support for your team</li>
+                    <li>Shared grant and fundraising opportunities</li>
+                </ul>
+
+                <p style="text-align: center; margin-top: 2rem;">
+                    <a href="contact.html" style="color: var(--flame-mid); font-weight: 600; font-size: 1.1rem; text-decoration: none;">Let's talk about partnering →</a>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="board">
+        <div class="content-section">
+            <h2>Join Our Board</h2>
+            <p>We're forming our initial board of directors. Ideal board members bring:</p>
+            <ul>
+                <li>Passion for accessibility and adaptive technology</li>
+                <li>Governance experience (nonprofit or corporate boards)</li>
+                <li>Fundraising or grant-writing expertise</li>
+                <li>Connections in disability advocacy, education, or tech</li>
+                <li>Commitment to quarterly meetings and strategic oversight</li>
+            </ul>
+            <p><strong>Board service is volunteer (unpaid).</strong> This is about mission, not compensation.</p>
+            <p style="text-align: center; margin-top: 2rem;">
+                <a href="contact.html" style="color: var(--flame-mid); font-weight: 600; font-size: 1.1rem; text-decoration: none;">Express interest in board service →</a>
+            </p>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Get Started?</h2>
+            <p>Whether you have time, skills, money, or connections, there's a way to contribute. Let's build the future together.</p>
+            <a href="contact.html" class="cta-button-white">Contact Us</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Eythos Foundation. All rights reserved.</p>
+        <p class="footer-legal">EIN: 33-1423078 | 501(c)(3) Public Benefit Nonprofit</p>
+    </footer>
+</body>
+</html>

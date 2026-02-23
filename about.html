@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn about Eythos Foundation: our story, values, team, and approach to building adaptive technology.">
+    <title>About | Eythos Foundation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --flame-dark: #8B1D1D;
+            --flame-mid: #C84B31;
+            --flame-light: #E85D04;
+            --flame-glow: #F48C06;
+            --bg-light: #FAFAFA;
+            --bg-white: #FFFFFF;
+            --text-primary: #1A1A1A;
+            --text-secondary: #4A4A4A;
+            --text-muted: #717171;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background: var(--bg-white);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 1rem 2rem;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+
+        .nav-logo img {
+            height: 40px;
+            width: auto;
+        }
+
+        .nav-logo span {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--flame-mid);
+        }
+
+        /* Page Header */
+        .page-header {
+            padding: 8rem 2rem 4rem;
+            text-align: center;
+            background: linear-gradient(180deg, var(--bg-white) 0%, var(--bg-light) 100%);
+        }
+
+        .page-header h1 {
+            font-size: clamp(2.5rem, 6vw, 3.5rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--flame-dark) 0%, var(--flame-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-header p {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .content-section {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .content-section h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .content-section h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin: 2.5rem 0 1rem;
+            color: var(--text-primary);
+        }
+
+        .content-section p {
+            font-size: 1.125rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Values Grid */
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .value-card {
+            background: var(--bg-white);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 2px solid var(--bg-light);
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .value-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--flame-light);
+        }
+
+        .value-card h4 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--flame-dark);
+        }
+
+        .value-card p {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        /* Team Section */
+        #team {
+            background: var(--bg-light);
+        }
+
+        .team-card {
+            background: var(--bg-white);
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .team-card h4 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .team-role {
+            font-size: 1rem;
+            color: var(--flame-mid);
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .team-card p {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        /* Legal Info */
+        .legal-info {
+            background: var(--bg-light);
+            padding: 2rem;
+            border-radius: 16px;
+            border-left: 4px solid var(--flame-mid);
+        }
+
+        .legal-info h4 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .legal-info dl {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 0.75rem 1.5rem;
+        }
+
+        .legal-info dt {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .legal-info dd {
+            color: var(--text-secondary);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--flame-dark) 0%, var(--flame-mid) 100%);
+            color: white;
+            text-align: center;
+            padding: 5rem 2rem;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .cta-section p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: white;
+            color: var(--flame-dark);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Footer */
+        footer {
+            background: #1A1A1A;
+            color: rgba(255, 255, 255, 0.6);
+            padding: 2rem;
+            text-align: center;
+        }
+
+        footer p {
+            font-size: 0.875rem;
+        }
+
+        .footer-legal {
+            margin-top: 0.5rem;
+            font-size: 0.75rem;
+            opacity: 0.6;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            section {
+                padding: 3rem 1.5rem;
+            }
+
+            .page-header {
+                padding: 6rem 1.5rem 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="nav-logo">
+            <img src="branding/logos/eythoslogo.jpg" alt="Eythos Foundation">
+            <span>Eythos</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="about.html" class="active">About</a></li>
+            <li><a href="mission.html">Mission</a></li>
+            <li><a href="get-involved.html">Get Involved</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <header class="page-header">
+        <h1>About Eythos Foundation</h1>
+        <p>Building adaptive technology that actually works for the people who need it</p>
+    </header>
+
+    <section>
+        <div class="content-section">
+            <h2>Our Story</h2>
+            <p>Eythos Foundation started with a simple observation: the gap between what assistive technology could be and what it actually is could fit a stadium.</p>
+            <p>Devices that cost more than a car. Approval processes that take longer than filing taxes. Solutions designed by people who've never talked to the people who need them. And worst of all: technologies that treat independence as a luxury instead of a right.</p>
+            <p>We're building something different.</p>
+        </div>
+    </section>
+
+    <section style="background: var(--bg-light);">
+        <div class="container">
+            <div class="content-section">
+                <h2>What We Believe</h2>
+                <div class="values-grid">
+                    <div class="value-card">
+                        <h4>Access is a right, not a privilege</h4>
+                        <p>If a tool can help someone live more independently, cost shouldn't be the barrier.</p>
+                    </div>
+                    <div class="value-card">
+                        <h4>Competence over credentials</h4>
+                        <p>The best solutions come from listening to the people who actually live the experience, not from assumptions made in boardrooms.</p>
+                    </div>
+                    <div class="value-card">
+                        <h4>Open beats proprietary</h4>
+                        <p>When designs are open-source, everyone can improve them. Knowledge shouldn't be locked behind paywalls.</p>
+                    </div>
+                    <div class="value-card">
+                        <h4>Ship and iterate beats perfect and never</h4>
+                        <p>A working prototype in someone's hands today beats a polished product three years from now.</p>
+                    </div>
+                    <div class="value-card">
+                        <h4>Chaos to clarity</h4>
+                        <p>We tackle messy problems that don't have easy answers. That's where the real work is.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="content-section">
+            <h2>How We Work</h2>
+            
+            <h3>We Listen First</h3>
+            <p>Programs start with conversations, not assumptions. We ask people what they actually need, then build that.</p>
+
+            <h3>We Build in the Open</h3>
+            <p>Designs, code, and documentation are shared so others can use and improve them. No proprietary lock-in.</p>
+
+            <h3>We Test with Real People</h3>
+            <p>Prototypes go into the hands of the people who will use them. Feedback shapes the next iteration.</p>
+
+            <h3>We Share What We Learn</h3>
+            <p>Failures, successes, and lessons learned get documented and shared. The whole field benefits when we stop reinventing wheels.</p>
+        </div>
+    </section>
+
+    <section id="team">
+        <div class="container">
+            <div class="content-section">
+                <h2 style="text-align: center; margin-bottom: 3rem;">Our Team</h2>
+                
+                <div class="team-card">
+                    <h4>Michael Blair</h4>
+                    <div class="team-role">Founder</div>
+                    <p>Engineer, maker, advocate. Former Interim Executive Director at Spark (assistive tech nonprofit). Member of Oak Ridge Disability Advisory Board. Believes technology should empower people, not gatekeep them.</p>
+                </div>
+
+                <div style="text-align: center; margin-top: 2rem;">
+                    <p style="color: var(--text-muted); font-size: 1rem;"><strong>Board of Directors:</strong> Forming now <a href="get-involved.html" style="color: var(--flame-mid);">(join us!)</a></p>
+                </div>
+
+                <div class="team-card" style="margin-top: 2rem;">
+                    <h4>Virtual Staff</h4>
+                    <p>We run on AI-assisted operations (seriously). Administrative tasks, grant writing, communications, and program coordination are handled by custom AI agents. This keeps overhead low and impact high.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="content-section">
+            <h2>Legal Information</h2>
+            <div class="legal-info">
+                <dl>
+                    <dt>Legal Name:</dt>
+                    <dd>Eythos Foundation</dd>
+                    
+                    <dt>Status:</dt>
+                    <dd>501(c)(3) Public Benefit Nonprofit Corporation</dd>
+                    
+                    <dt>EIN:</dt>
+                    <dd>33-1423078</dd>
+                    
+                    <dt>Formation Date:</dt>
+                    <dd>October 2, 2024</dd>
+                    
+                    <dt>Location:</dt>
+                    <dd>Knoxville, Tennessee</dd>
+                    
+                    <dt>IRS Status:</dt>
+                    <dd>Approved</dd>
+                </dl>
+            </div>
+            <p style="margin-top: 1.5rem;">All donations are tax-deductible to the extent allowed by law.</p>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <h2>What's Next</h2>
+            <p>We're in the early days. Building the board. Launching first programs. Proving the model works.</p>
+            <p>If you care about access, independence, and building tools that actually help people, you're in the right place.</p>
+            <a href="get-involved.html" class="cta-button">Let's Build Together</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Eythos Foundation. All rights reserved.</p>
+        <p class="footer-legal">EIN: 33-1423078 | 501(c)(3) Public Benefit Nonprofit</p>
+    </footer>
+</body>
+</html>

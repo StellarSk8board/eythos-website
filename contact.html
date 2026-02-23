@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact Eythos Foundation for partnerships, volunteer opportunities, donations, or general inquiries.">
+    <title>Contact | Eythos Foundation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --flame-dark: #8B1D1D;
+            --flame-mid: #C84B31;
+            --flame-light: #E85D04;
+            --flame-glow: #F48C06;
+            --bg-light: #FAFAFA;
+            --bg-white: #FFFFFF;
+            --text-primary: #1A1A1A;
+            --text-secondary: #4A4A4A;
+            --text-muted: #717171;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background: var(--bg-white);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 1rem 2rem;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+
+        .nav-logo img {
+            height: 40px;
+            width: auto;
+        }
+
+        .nav-logo span {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--flame-mid);
+        }
+
+        /* Page Header */
+        .page-header {
+            padding: 8rem 2rem 4rem;
+            text-align: center;
+            background: linear-gradient(135deg, var(--flame-dark) 0%, var(--flame-mid) 100%);
+            color: white;
+        }
+
+        .page-header h1 {
+            font-size: clamp(2.5rem, 6vw, 3.5rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .page-header p {
+            font-size: 1.25rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.95;
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .content-section {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Contact Methods */
+        .contact-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .contact-card {
+            background: var(--bg-white);
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--flame-dark) 0%, var(--flame-light) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 1.75rem;
+        }
+
+        .contact-card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+
+        .contact-card a {
+            color: var(--flame-mid);
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 500;
+            transition: opacity 0.2s;
+        }
+
+        .contact-card a:hover {
+            opacity: 0.8;
+        }
+
+        .contact-card p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+        }
+
+        /* Reasons to Contact */
+        .reasons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+
+        .reason-card {
+            background: var(--bg-light);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--flame-mid);
+        }
+
+        .reason-card h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .reason-card p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        /* Legal Info */
+        .legal-section {
+            background: var(--bg-light);
+            padding: 3rem 2rem;
+        }
+
+        .legal-info {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .legal-info h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            color: var(--text-primary);
+            text-align: center;
+        }
+
+        .legal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .legal-item {
+            text-align: center;
+        }
+
+        .legal-label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+
+        .legal-value {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        /* Accessibility Note */
+        .accessibility-note {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            border: 2px solid var(--flame-light);
+            margin-top: 3rem;
+        }
+
+        .accessibility-note h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .accessibility-note p {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        /* Response Time Badge */
+        .response-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--flame-light);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin: 2rem auto;
+        }
+
+        /* Footer */
+        footer {
+            background: #1A1A1A;
+            color: rgba(255, 255, 255, 0.6);
+            padding: 2rem;
+            text-align: center;
+        }
+
+        footer p {
+            font-size: 0.875rem;
+        }
+
+        .footer-legal {
+            margin-top: 0.5rem;
+            font-size: 0.75rem;
+            opacity: 0.6;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            section {
+                padding: 3rem 1.5rem;
+            }
+
+            .page-header {
+                padding: 6rem 1.5rem 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="nav-logo">
+            <img src="branding/logos/eythoslogo.jpg" alt="Eythos Foundation">
+            <span>Eythos</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="about.html">About</a></li>
+            <li><a href="mission.html">Mission</a></li>
+            <li><a href="get-involved.html">Get Involved</a></li>
+            <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+    </nav>
+
+    <header class="page-header">
+        <h1>Get In Touch</h1>
+        <p>Whether you want to partner, volunteer, donate, or just learn more, we want to hear from you.</p>
+    </header>
+
+    <section>
+        <div class="container">
+            <div style="text-align: center;">
+                <div class="response-badge">
+                    ⚡ We typically respond within 24 hours
+                </div>
+            </div>
+
+            <div class="contact-methods">
+                <div class="contact-card">
+                    <div class="contact-icon">📧</div>
+                    <h3>Email</h3>
+                    <a href="mailto:info@eythosfound.org">info@eythosfound.org</a>
+                    <p>General inquiries</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">📞</div>
+                    <h3>Phone</h3>
+                    <a href="tel:+18657227998">(865) 722-7998</a>
+                    <p>Call or text</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">🌐</div>
+                    <h3>Website</h3>
+                    <a href="https://eythosfound.org">eythosfound.org</a>
+                    <p>Our home online</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="background: var(--bg-light);">
+        <div class="container">
+            <div class="content-section">
+                <h2 style="text-align: center; margin-bottom: 3rem;">What to Reach Out About</h2>
+                <div class="reasons-grid">
+                    <div class="reason-card">
+                        <h4>General Inquiries</h4>
+                        <p>Questions about Eythos, our mission, or how we work.</p>
+                    </div>
+                    <div class="reason-card">
+                        <h4>Partnership Opportunities</h4>
+                        <p>Schools, nonprofits, maker spaces, advocacy organizations.</p>
+                    </div>
+                    <div class="reason-card">
+                        <h4>Volunteer Interest</h4>
+                        <p>Tell us about your skills and availability. We'll find a fit.</p>
+                    </div>
+                    <div class="reason-card">
+                        <h4>Donation Questions</h4>
+                        <p>Want to know how your contribution will be used? Ask.</p>
+                    </div>
+                    <div class="reason-card">
+                        <h4>Board Service</h4>
+                        <p>Interested in joining our board? Send a brief bio.</p>
+                    </div>
+                    <div class="reason-card">
+                        <h4>Media & Press</h4>
+                        <p>Interviews, stories, speaking opportunities.</p>
+                    </div>
+                    <div class="reason-card">
+                        <h4>Program Participation</h4>
+                        <p>Interested as a participant, student, or beneficiary.</p>
+                    </div>
+                    <div class="reason-card">
+                        <h4>Technical Collaboration</h4>
+                        <p>Co-develop open-source designs or share fabrication resources.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="content-section">
+                <h2 style="text-align: center; margin-bottom: 2rem;">Office Hours</h2>
+                <p style="text-align: center; max-width: 600px; margin: 0 auto;">We're a scrappy nonprofit running lean. That means no fancy office (yet). Email and phone are the fastest ways to reach us. Meetings happen by appointment (virtual or in-person in the Knoxville area).</p>
+                <p style="text-align: center; margin-top: 1.5rem; font-weight: 600; color: var(--flame-mid);">This keeps overhead low and impact high.</p>
+
+                <div class="accessibility-note">
+                    <h3>Accessibility</h3>
+                    <p>We're building adaptive technology, which means accessibility matters to us. If you need accommodations to communicate with us (ASL interpretation, document formats, communication preferences), tell us and we'll make it work.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="legal-section">
+        <div class="legal-info">
+            <h2>Legal Information</h2>
+            <div class="legal-grid">
+                <div class="legal-item">
+                    <div class="legal-label">Legal Name</div>
+                    <div class="legal-value">Eythos Foundation</div>
+                </div>
+                <div class="legal-item">
+                    <div class="legal-label">EIN</div>
+                    <div class="legal-value">33-1423078</div>
+                </div>
+                <div class="legal-item">
+                    <div class="legal-label">Status</div>
+                    <div class="legal-value">501(c)(3)</div>
+                </div>
+                <div class="legal-item">
+                    <div class="legal-label">Formation Date</div>
+                    <div class="legal-value">Oct 2, 2024</div>
+                </div>
+                <div class="legal-item">
+                    <div class="legal-label">State</div>
+                    <div class="legal-value">Tennessee</div>
+                </div>
+                <div class="legal-item">
+                    <div class="legal-label">Location</div>
+                    <div class="legal-value">Knoxville, TN</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Eythos Foundation. All rights reserved.</p>
+        <p class="footer-legal">EIN: 33-1423078 | 501(c)(3) Public Benefit Nonprofit</p>
+    </footer>
+</body>
+</html>
